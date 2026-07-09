@@ -1,0 +1,99 @@
+# AutoImage
+
+[![NuGet](https://img.shields.io/nuget/v/Swevo.AutoImage.svg)](https://www.nuget.org/packages/Swevo.AutoImage/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/Swevo.AutoImage.svg)](https://www.nuget.org/packages/Swevo.AutoImage/)
+[![CI](https://github.com/Swevo/AutoImage/actions/workflows/build.yml/badge.svg)](https://github.com/Swevo/AutoImage/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+**Free, MIT-licensed fluent image processing for .NET.** No revenue threshold, no
+commercial license — ever.
+
+## Why AutoImage?
+
+[ImageSharp](https://sixlabors.com/products/imagesharp/) is licensed under the
+**Six Labors Split License**: free for individuals, open source projects, and
+companies under **$1M annual revenue** — everyone else needs a paid commercial
+license, with no exemption for public-sector or non-profit organizations above that
+threshold. AutoImage wraps [SkiaSharp](https://github.com/mono/SkiaSharp) (MIT
+licensed, Google's Skia graphics engine) behind a small, fluent, ImageSharp-like API
+for the operations most apps actually need, fully free for everyone regardless of
+revenue.
+
+## What AutoImage actually is
+
+AutoImage is a **thin fluent wrapper**. It contains no image codec, resampling, or
+compositing logic of its own — every decode, resize, crop, and encode is performed
+by SkiaSharp. AutoImage only provides a small, chainable surface over it:
+
+- `Load` a file path or stream
+- `Resize` with `Stretch`, `Fit` (letterbox, preserves aspect ratio), or `Cover`
+  (crop-to-fill, like CSS `background-size: cover`)
+- `Crop` to an explicit rectangle
+- `Rotate90` in 90-degree increments
+- `Grayscale`
+- `Save` to a file or `ToBytes` in memory, encoding to Png, Jpeg, Webp, Bmp, or Gif
+
+## What AutoImage explicitly does NOT do
+
+Arbitrary-angle rotation, filters beyond grayscale (blur, sharpen, color
+adjustments), text/watermark overlays, and advanced multi-layer compositing are
+**not implemented**. These are exactly the areas where a thin wrapper stops adding
+value over using SkiaSharp directly — if you need them, use `SkiaSharp` (or
+`SKCanvas`/`SKPaint`) directly; AutoImage's `AutoImageEditor` does not hide access
+to anything, but also doesn't attempt to wrap every SkiaSharp API.
+
+## Install
+
+```bash
+dotnet add package Swevo.AutoImage
+```
+
+## Quick start
+
+```csharp
+using AutoImage;
+
+using var editor = AutoImageEditor.Load("input.jpg");
+
+editor
+    .Resize(800, 600, AutoImageResizeMode.Cover)
+    .Grayscale()
+    .Save("output.png", AutoImageFormat.Png);
+```
+
+Working in memory (e.g. inside an API endpoint):
+
+```csharp
+using var editor = AutoImageEditor.Load(uploadedFileStream);
+editor.Resize(320, 320, AutoImageResizeMode.Fit);
+
+byte[] thumbnail = editor.ToBytes(AutoImageFormat.Webp, quality: 80);
+```
+
+Rotating and cropping:
+
+```csharp
+using var editor = AutoImageEditor.Load("photo.jpg");
+
+editor
+    .Rotate90()                 // 90 degrees clockwise
+    .Crop(x: 0, y: 0, width: 500, height: 500);
+```
+
+## Resize modes
+
+| Mode      | Behavior                                                                 |
+|-----------|---------------------------------------------------------------------------|
+| `Stretch` | Scales width/height independently to exactly match the target size (may distort aspect ratio). |
+| `Fit`     | Scales to fit entirely within the target size, preserving aspect ratio (result may be smaller than the target on one axis). |
+| `Cover`   | Crops to the target aspect ratio first, then scales to exactly fill the target size. |
+
+## Related Swevo packages
+
+- [FluentPdf](https://github.com/Swevo/FluentPdf) — free QuestPDF alternative
+- [FluentExcel](https://github.com/Swevo/FluentExcel) — free EPPlus alternative
+- [AutoAuth](https://github.com/Swevo/AutoAuth) — free Duende IdentityServer alternative
+
+## License
+
+MIT

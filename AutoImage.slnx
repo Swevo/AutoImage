@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AutoImage/AutoImage.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AutoImage.Tests/AutoImage.Tests.csproj" />
+  </Folder>
+</Solution>
