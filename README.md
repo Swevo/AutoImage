@@ -48,6 +48,11 @@ to anything, but also doesn't attempt to wrap every SkiaSharp API.
 dotnet add package Swevo.AutoImage
 ```
 
+**Linux/macOS:** SkiaSharp's managed package alone only ships Windows native binaries.
+On Linux or macOS, also add the matching native asset package for your platform
+(e.g. `dotnet add package SkiaSharp.NativeAssets.Linux`, or `SkiaSharp.NativeAssets.macOS`),
+or use a base image that already provides `libSkiaSharp`.
+
 ## Quick start
 
 ```csharp
