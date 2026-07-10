@@ -30,17 +30,17 @@ by SkiaSharp. AutoImage only provides a small, chainable surface over it:
   (crop-to-fill, like CSS `background-size: cover`)
 - `Crop` to an explicit rectangle
 - `Rotate90` in 90-degree increments
-- `Grayscale`
+- Basic filters: `Grayscale`, `Blur`, `Sharpen`, `Brightness`, `Contrast`, `Saturate`
+- Text and image watermarks
 - `Save` to a file or `ToBytes` in memory, encoding to Png, Jpeg, Webp, Bmp, or Gif
 
 ## What AutoImage explicitly does NOT do
 
-Arbitrary-angle rotation, filters beyond grayscale (blur, sharpen, color
-adjustments), text/watermark overlays, and advanced multi-layer compositing are
-**not implemented**. These are exactly the areas where a thin wrapper stops adding
+Arbitrary-angle rotation and advanced multi-layer compositing are **not
+implemented**. These are exactly the areas where a thin wrapper stops adding
 value over using SkiaSharp directly — if you need them, use `SkiaSharp` (or
-`SKCanvas`/`SKPaint`) directly; AutoImage's `AutoImageEditor` does not hide access
-to anything, but also doesn't attempt to wrap every SkiaSharp API.
+`SKCanvas`/`SKPaint`) directly; AutoImage's `AutoImageEditor` does not hide
+access to anything, but also doesn't attempt to wrap every SkiaSharp API.
 
 ## Install
 
@@ -62,7 +62,9 @@ using var editor = AutoImageEditor.Load("input.jpg");
 
 editor
     .Resize(800, 600, AutoImageResizeMode.Cover)
-    .Grayscale()
+    .Brightness(0.1f)
+    .Saturate(1.2f)
+    .Watermark("© Swevo", AutoImageWatermarkPosition.BottomRight, opacity: 0.6f, fontSize: 28f)
     .Save("output.png", AutoImageFormat.Png);
 ```
 
@@ -83,6 +85,43 @@ using var editor = AutoImageEditor.Load("photo.jpg");
 editor
     .Rotate90()                 // 90 degrees clockwise
     .Crop(x: 0, y: 0, width: 500, height: 500);
+```
+
+Applying filters:
+
+```csharp
+using var editor = AutoImageEditor.Load("portrait.jpg");
+
+editor
+    .Blur(1.5f, 1.5f)
+    .Sharpen()
+    .Contrast(0.15f)
+    .Save("portrait-enhanced.jpg", AutoImageFormat.Jpeg, quality: 90);
+```
+
+Adding watermarks:
+
+```csharp
+using AutoImage;
+using SkiaSharp;
+
+using var editor = AutoImageEditor.Load("photo.jpg");
+using var logo = SKBitmap.Decode("logo.png");
+
+editor
+    .Watermark("Draft", AutoImageWatermarkPosition.TopLeft, opacity: 0.35f, fontSize: 48f, color: SKColors.White)
+    .Watermark(logo, AutoImageWatermarkPosition.BottomRight, opacity: 0.85f, scale: 0.5f)
+    .Save("watermarked.png", AutoImageFormat.Png);
+```
+
+Or load the watermark image from a file path:
+
+```csharp
+using var editor = AutoImageEditor.Load("photo.jpg");
+
+editor
+    .WatermarkImage("logo.png", AutoImageWatermarkPosition.BottomRight, opacity: 0.85f, scale: 0.5f)
+    .Save("watermarked.png", AutoImageFormat.Png);
 ```
 
 ## Resize modes

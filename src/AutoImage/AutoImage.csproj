@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
 
     <PackageId>Swevo.AutoImage</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Authors>Justin Bannister</Authors>
     <Copyright>Copyright (c) 2026 Justin Bannister</Copyright>
     <Description>A free, MIT-licensed fluent image processing wrapper around SkiaSharp for .NET — an alternative to ImageSharp's revenue-based Six Labors Split License. AutoImage does not implement any codec or pixel-manipulation logic itself; all decoding, resampling, and encoding is delegated to SkiaSharp (MIT).</Description>
@@ -23,7 +23,7 @@
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <Deterministic>true</Deterministic>
     <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
-    <PackageReleaseNotes>1.0.0: Initial release. Fluent AutoImageEditor with Load/Resize (Stretch/Fit/Cover)/Crop/Rotate90/Grayscale/Save/ToBytes over Png/Jpeg/Webp/Bmp/Gif, backed entirely by SkiaSharp.</PackageReleaseNotes>
+    <PackageReleaseNotes>1.1.0: Added Blur/Sharpen/Brightness/Contrast/Saturate filters plus text/image watermark support on AutoImageEditor, and updated README examples. 1.0.0: Initial release. Fluent AutoImageEditor with Load/Resize (Stretch/Fit/Cover)/Crop/Rotate90/Grayscale/Save/ToBytes over Png/Jpeg/Webp/Bmp/Gif, backed entirely by SkiaSharp.</PackageReleaseNotes>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\..\README.md" Pack="true" PackagePath="\" Condition="Exists('..\..\README.md')" />
