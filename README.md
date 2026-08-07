@@ -4,6 +4,7 @@
 [![NuGet Downloads](https://img.shields.io/nuget/dt/Swevo.AutoImage.svg)](https://www.nuget.org/packages/Swevo.AutoImage/)
 [![CI](https://github.com/Swevo/AutoImage/actions/workflows/build.yml/badge.svg)](https://github.com/Swevo/AutoImage/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![.NET 10 Ready](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](#)
 
 **Free, MIT-licensed fluent image processing for .NET.** No revenue threshold, no
 commercial license — ever.
